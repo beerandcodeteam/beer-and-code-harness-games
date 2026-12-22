@@ -1,0 +1,17 @@
+{
+    "name": "beer-and-code-games",
+    "owner": {
+        "name": "Beer and Code"
+    },
+    "metadata": {
+        "description": "Beer and Code harness marketplace for game development.",
+        "version": "1.0.0"
+    },
+    "plugins": [
+        {
+            "name": "bc-harness-games",
+            "source": "./",
+            "description": "Beer and Code harness for Godot games: one conversation, then an autopilot builds the game to the end."
+        }
+    ]
+}

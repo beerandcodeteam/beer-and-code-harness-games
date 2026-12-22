@@ -1,0 +1,18 @@
+# Godot
+.godot/
+/build/
+*.translation
+
+# Harness: estado, logs e medidas
+/.phases/
+/.autopilot/
+__pycache__/
+
+# Claude Code
+.claude/settings.local.json
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

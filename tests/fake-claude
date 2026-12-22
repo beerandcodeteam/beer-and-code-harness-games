@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# claude de mentira: le o prompt do stdin, faz o papel da sessao e responde no
+# formato certo. MOCK (dir): grava prompt-N.txt; hook-impl-N.sh roda na N-esima
+# sessao de implementacao.
+mkdir -p "$MOCK"
+n=$(($(cat "$MOCK/calls" 2> /dev/null || echo 0) + 1)); echo "$n" > "$MOCK/calls"
+p="$MOCK/prompt-$n.txt"; cat > "$p"; printf '%s\n' "$*" > "$MOCK/argv-$n.txt"
+ok() { echo '{"type":"result","subtype":"success","is_error":false,"result":"ok"}'; exit 0; }
+
+if [ -f "$MOCK/limit-once" ]; then
+  rm "$MOCK/limit-once"; echo '{"type":"result","is_error":true,"api_error_status": 429,"result":"usage limit reached"}'; exit 1
+fi
+
+if grep -q '^RALPH_VERIFY' "$p"; then
+  grep -E '^[[:space:]]*- \[[ x]\]' "$p" | awk '{ print "TASK " NR ": DONE" }'
+  exit 0
+fi
+
+if grep -q '^AUTONOMOUS MODE' "$p"; then
+  skill=$(grep -oE 'skills/[a-z-]+/SKILL.md' "$p" | head -n 1 | cut -d/ -f2)
+  case "$skill" in
+    game-init-*)
+      doc="${skill#game-init-}"
+      f=$(python3 scripts/spec_check.py status | awk -v d="$doc" '$1 == d { print $2 }')
+      cp "$GOLDEN/$f" ".spec/init/$f"
+      python3 scripts/spec_check.py stamp "$doc"
+      # a primeira sessao de stories entrega com defeito
+      if [ "$doc" = stories ] && [ ! -f "$MOCK/stories-bad" ]; then
+        touch "$MOCK/stories-bad"; sed -i 's/Covers:\*\* mechanic 1/Covers:** nothing/' ".spec/init/$f"
+      fi ;;
+    game-art)
+      for a in $(awk -F'\t' '$2 ~ /review$/ { print $1 }' ArtSource/status.tsv); do
+        python3 scripts/art/hfart.py approve "$a" > /dev/null
+      done ;;
+    game-polish)
+      dir=$(grep -oE '\.spec/polish/[a-z0-9-]+' "$p" | head -n 1)
+      r=$(($(cat "$MOCK/reviews" 2> /dev/null || echo 0) + 1)); echo "$r" > "$MOCK/reviews"
+      if [ "$r" -eq 2 ]; then printf '**Verdict:** ship\n**Score:** 9/10\n' > "$dir/REVIEW.md"; ok; fi
+      printf '**Verdict:** iterate\n**Score:** 6/10\n' > "$dir/REVIEW.md"
+      printf '# Polish\n\n## Phase 1: Landing\n\n- [ ] **Task:** squash on landing\n  - **Acceptance criteria:**\n    - 0.1 s\n  - **Feel check:** FP-2\n' > "$dir/PHASES.md" ;;
+  esac
+  ok
+fi
+
+i=$(($(cat "$MOCK/impl" 2> /dev/null || echo 0) + 1)); echo "$i" > "$MOCK/impl"
+cp "$p" "$MOCK/impl-$i.txt"
+echo "$i" >> attempts.txt
+[ -f "$MOCK/hook-impl-$i.sh" ] && bash "$MOCK/hook-impl-$i.sh"
+ok

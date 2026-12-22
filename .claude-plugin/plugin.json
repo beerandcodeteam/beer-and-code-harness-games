@@ -1,0 +1,9 @@
+{
+    "name": "bc-harness-games",
+    "version": "1.0.0",
+    "description": "Beer and Code harness for Godot games: one conversation, then an autopilot that specifies, draws, animates, builds, measures, polishes and exports the game.",
+    "author": {
+        "name": "Beer and Code"
+    },
+    "license": "MIT"
+}

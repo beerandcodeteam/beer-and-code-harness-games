@@ -1,0 +1,21 @@
+config_version=5
+
+[application]
+config/name="harness-fixture"
+run/main_scene="res://scenes/good_2d.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[display]
+window/size/viewport_width=640
+window/size/viewport_height=360
+
+[input]
+move_left={"deadzone": 0.2, "events": []}
+move_right={"deadzone": 0.2, "events": []}
+move_up={"deadzone": 0.2, "events": []}
+move_down={"deadzone": 0.2, "events": []}
+jump={"deadzone": 0.5, "events": []}
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
