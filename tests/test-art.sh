@@ -31,7 +31,7 @@ else:  # o salto na emenda nao passa do maior salto que ja existe dentro da imag
     sys.exit(any(e > 1.05 * i for e, i in zip(edge, inside)))
 PY
 python3 "$TMP/tile.py" make "$TMP/raw.png"
-python3 scripts/art/texture.py "$TMP/raw.png" -o "$TMP/tile"; eq 0 $? "gera"
+python3 scripts/art/vendor/pipeline.py "$TMP/raw.png" -o "$TMP/tile"; eq 0 $? "gera"
 for m in basecolor normal roughness height; do python3 "$TMP/tile.py" check "$TMP/tile_$m.png"; eq 0 $? "$m emenda nos quatro lados"; done
 
 echo "== dinheiro"

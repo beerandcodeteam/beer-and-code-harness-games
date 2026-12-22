@@ -702,7 +702,7 @@ def produce(spec: dict, asset: dict, stage: str, note: str, redo: set) -> dict:
     elif kind == "texture":
         url = go(*commands[0])[0]
         raw = download(url, src / f"raw{ext_of(url)}")
-        p = subprocess.run([sys.executable, str(HERE / "texture.py"), str(raw), "-o", str(target)],
+        p = subprocess.run([sys.executable, str(HERE / "vendor" / "pipeline.py"), str(raw), "-o", str(target)],
                            capture_output=True, text=True, encoding="utf-8", errors="replace")
         if p.returncode != 0:
             raise SystemExit(f"texture post-process failed:\n{(p.stdout + p.stderr)[-2000:]}")

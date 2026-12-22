@@ -69,4 +69,8 @@ No WSL, deixe um terminal aberto e o computador acordado enquanto o piloto roda.
 
 ## Origem do código
 
-`template/scripts/ralph.sh` e `ralph-watch.sh` vêm do [bc-harness](https://github.com/beerandcodeteam/beer-and-code-harness) 0.3.2. Licença MIT (ver `LICENSE`).
+`template/scripts/ralph.sh` e `ralph-watch.sh` vêm do [bc-harness](https://github.com/beerandcodeteam/beer-and-code-harness) 0.3.2.
+
+O script de texturas, `template/scripts/art/vendor/pipeline.py`, é da [Higgsfield AI](https://github.com/higgsfield-ai/skills) (skill `higgsfield-websites`), sem alterações, sob licença MIT: o aviso está em `template/scripts/art/vendor/LICENSE`.
+
+Todo o resto: licença MIT (ver `LICENSE`).
